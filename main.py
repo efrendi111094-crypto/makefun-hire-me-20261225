@@ -13,13 +13,21 @@ LINE = (
 )
 
 
+def check(line: str) -> str:
+    """Guard the contest rules: exactly one line, at most 200 chars."""
+    if not 1 <= len(line) <= 200:
+        raise ValueError(f"line is {len(line)} characters, limit is 200")
+    if "\n" in line or "\r" in line:
+        raise ValueError("line must not contain a line break")
+    return line
+
+
 def main() -> None:
-    assert 1 <= len(LINE) <= 200, len(LINE)
-    assert "\n" not in LINE
+    line = check(LINE)
     out_dir = "/output" if os.path.isdir("/output") else "output"
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+        fh.write(line)
 
 
 if __name__ == "__main__":
